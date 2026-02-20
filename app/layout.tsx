@@ -19,9 +19,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={roboto.variable}>
       <body
-        className={`${roboto.variable} antialiased bg-white`}>
+        className="font-sans antialiased bg-white">
         <Header />
         {children}
       </body>
