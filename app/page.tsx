@@ -2,6 +2,7 @@ import Image from "next/image";
 
 
 export default function Home() {
+
   return (
     <main>
       <section className="flex gap-6 mt-2.5 mx-16 justify-center" aria-label="Main content">
@@ -16,10 +17,10 @@ export default function Home() {
       </section>
       <section className="px-30.75 py-10 rounded-[30px] border-dashed border-dark-salmon border-[1.5px] mt-6 mb-8 mx-16" aria-label="Secondary content">
         <ul className="flex gap-25 flex-row items-center justify-center">
-          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em]"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">32,000 +</span>Experienced tutors</li>
-          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em]"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">300,000 +</span>5-star tutor reviews</li>
-          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em]"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">120 +</span>Subjects taught</li>
-          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em]"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">200 +</span>Tutor nationalities</li>
+          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em] items-center"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">32,000 +</span>Experienced tutors</li>
+          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em] items-center"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">300,000 +</span>5-star tutor reviews</li>
+          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em] items-center"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">120 +</span>Subjects taught</li>
+          <li className="flex gap-3 font-normal text-sm leading-[120%] tracking-[-0.02em] items-center"><span className="font-medium text-[28px] leading-[114%] tracking-[-0.02em] whitespace-nowrap">200 +</span>Tutor nationalities</li>
         </ul>
       </section>
     </main>
