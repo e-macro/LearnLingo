@@ -1,31 +1,31 @@
 export interface Teacher {
     avatar_url: string;
-    conditions: condition[];
+    conditions: Condition[];
     experience: string;
-    languages: language[];
+    languages: Language[];
     lesson_info: string;
     lessons_done: number;
-    levels: level[];
+    levels: Level[];
     name: string;
     price_per_hour: number;
     rating: number;
-    reviews: review[];
+    reviews: Review[];
     surname: string;
 }
 
-export interface condition {
+export interface Condition {
     condition: string;
 }
 
-export interface language {
+export interface Language {
     language: string;
 }
 
-export interface level {
+export interface Level {
     level: 'A1 Beginner' | 'A2 Elementary' | 'B1 Intermediate' | 'B2 Upper-Intermediate' | 'C1 Advanced' | 'C2 Proficiency';
 }
 
-export interface review {
+export interface Review {
     comment: string;
     reviewer_name: string;
     reviewer_rating: number;
