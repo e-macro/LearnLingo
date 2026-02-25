@@ -13,9 +13,14 @@ interface TeacherCardProps {
 export const TeacherCard = ({ teacher }: TeacherCardProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const [isFavorite, setIsFavorite] = useState(false);
+    
+
+    const toggleFavorite = () => {
+        setIsFavorite((prev) => !prev);
+    }
     return (
         <li className="flex gap-12 rounded-3xl p-6 bg-white">
-            <div className="flex h-30 w-30 items-center justify-center rounded-full border-[3px] border-solid border-silver-strawberry">
+            <div className="flex flex-none h-30 w-30 items-center justify-center rounded-full border-[3px] border-solid border-silver-strawberry">
                 <div className="relative h-24 w-24">
                     <Image
                         src={teacher.avatar_url}
@@ -29,21 +34,31 @@ export const TeacherCard = ({ teacher }: TeacherCardProps) => {
                     </svg>
                 </div>
             </div>
-            <div className="flex flex-col gap-8">
-                <div className="flex flex-row ">
+            <div className="flex flex-col gap-8 flex-1">
+                <div className="flex flex-row justify-between">
                     <h2 className="flex flex-col gap-2 font-medium text-2xl leading-[100%] text-text"><span className="font-medium text-base leading-[150%] text-[#8a8a89]">Languages</span>{teacher.name} {teacher.surname}</h2>
-                    <div className="flex flex-row gap-16">
-                        <ul className="flex flex-row gap-8">
-                            <li className="text-base font-medium leading-[150%] text-text flex flex-row gap-2 justify-center after:content-['|'] after:text-">
-                                <svg width={16} height={16}>
+                    <div className="flex flex-row gap-16 items-start">
+                        <ul className="flex flex-row gap-2 items-center">
+                            <li className="text-base font-medium leading-[150%] text-text flex flex-row gap-2 items-center after:mx-2 after:content-['|'] after:text-semi-transparent">
+                                <svg className="fill-none stroke-text" width={16} height={16}>
                                     <use href="/sprite.svg#icon-book"/>
                                 </svg>
                                 Lessons online
                             </li>
-                            <li></li>
-                            <li></li>
-                            <li></li>
+                            <li className="text-base font-medium leading-[150%] text-text flex flex-row gap-2 items-center after:mx-2 after:content-['|'] after:text-semi-transparent">Lessons done: {teacher.lessons_done}</li>
+                            <li className="text-base font-medium leading-[150%] text-text flex flex-row gap-2 items-center after:mx-2 after:content-['|'] after:text-semi-transparent">
+                                <svg width={16} height={16}>
+                                    <use href="/sprite.svg#icon-star"/>
+                                </svg>
+                                Rating: {teacher.rating}
+                            </li>
+                            <li className="text-base font-medium leading-[150%] text-text">Price / 1 hour: <span className="text-green-500">{teacher.price_per_hour}$</span></li>
                         </ul>
+                        <button onClick={toggleFavorite}>
+                            <svg className={isFavorite ? `fill-dark-salmon` : `fill-none stroke-text`} width={26} height={26}>
+                                <use href='/sprite.svg#icon-heart'/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
                 <div className="flex flex-col gap-4">
@@ -61,11 +76,16 @@ export const TeacherCard = ({ teacher }: TeacherCardProps) => {
                                     <ReviewCard key={index} {...review} />
                                 ))}
                             </ul>
-                        </div>
+                        </div>  
                         }
                     </div>
                 </div>
-                
+                <ul className="flex flex-row gap-4">
+                    {teacher.levels.map((level, index) => (
+                        <li key={index} className="font-medium text-base leading-[150%] text-text rounded-[35px] px-3 py-2 border border-semi-transparent first:bg-dark-salmon first:border-0">#{level as unknown as string}</li>
+                    ))}
+                </ul>
+                {isOpen && <button className="w-58 bg-dark-salmon hover:bg-silver-strawberry transition duration-300 ease-in-out font-bold text-lg leading-[156%] text-text rounded-xl px-12 py-4">Book trial lesson</button>}
             </div>
         </li> 
     )

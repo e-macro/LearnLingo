@@ -19,7 +19,8 @@ const Teachers = () => {
           _key: key,
           ...value,
         }));
-
+        console.log(list);
+        
         setTeachers(list);
         } else {
             console.log("No data available");
