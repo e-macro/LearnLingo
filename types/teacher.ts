@@ -31,3 +31,5 @@ export interface Review {
     reviewer_name: string;
     reviewer_rating: number;
 }
+
+export type TeacherWithKey = Teacher & { _key: string };

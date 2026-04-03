@@ -1,7 +1,7 @@
 'use client'
-import { TeacherCard } from "@/components/TeacherCard/TeacherCard"
+import { TeachersList } from "@/components/TeachersList/TeachersList"
 import { db } from "@/lib/firebase/firebase"
-import { Teacher } from "@/types/teacher"
+import { Teacher, type TeacherWithKey } from "@/types/teacher"
 import { 
     get,
     ref,
@@ -13,7 +13,7 @@ import {
 } from "firebase/database"
 import { useEffect, useState } from "react"
 
-type TeacherWithKey = Teacher & { _key: string };
+
 
 const PAGE_SIZE = 4;
 const DB_PATH = "/";
@@ -96,11 +96,7 @@ const Teachers = () => {
 
     return (
         <section className="bg-[#f8f8f8] px-32 pt-24 pb-24">
-            <ul className="flex gap-8 flex-col">
-                {teachers.map((teacher, index) => (
-                    <TeacherCard key={teacher._key} index={index} teacher={teacher} />
-                ))}
-            </ul>
+            <TeachersList teachers={teachers} />
             <div className="flex justify-center">
                 {hasMore && (
                     <button
